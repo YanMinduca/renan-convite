@@ -10,16 +10,16 @@ const CONFIG = {
   subtitle: "Uma noite especial",
 
   // Data e horário (formato ISO para a contagem regressiva e agenda)
-  eventDateISO: "2027-01-30T18:00:00-03:00",
+  eventDateISO: "2027-01-30T09:00:00-03:00",
   eventDurationHours: 4,
 
   // Textos de exibição da data
   weekday: "Sábado",
   dateMain: "30 de Janeiro",
-  yearTime: "2027 · 18h",
+  yearTime: "2027 · 09h as 22h00",
   dateShort: "30 · 01 · 2027",
   dateFull: "Sábado, 30 de janeiro de 2027",
-  timeLabel: "Recepção às 18h00",
+  timeLabel: "Recepção às 09h00",
 
   // Mensagem principal
   message:
