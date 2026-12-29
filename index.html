@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1c33">
+  <title>Convite — Renan</title>
+  <meta name="description" content="Você foi convidado para celebrar com Renan. Abra o envelope para ver os detalhes e confirmar sua presença.">
+
+  <!-- Pré-visualização ao compartilhar link (WhatsApp / Instagram) -->
+  <meta property="og:title" content="Convite Especial — Renan">
+  <meta property="og:description" content="Toque para abrir o envelope e confirmar sua presença.">
+  <meta property="og:type" content="website">
+
+  <!-- Fontes editoriais de convite -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- =========================================================
+       TELA 1: ENVELOPE INTERATIVO DE ABERTURA
+       ========================================================= -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="Abertura do convite">
+    <div class="envelope-backdrop" aria-hidden="true"></div>
+
+    <div class="envelope-stage">
+      <p class="envelope-eyebrow" id="env-eyebrow">Você recebeu um convite especial</p>
+
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope" aria-hidden="false">
+          <!-- Fundo interno do envelope -->
+          <div class="envelope-back" aria-hidden="true"></div>
+
+          <!-- Cartão interno que sobe ao abrir -->
+          <div class="envelope-letter" aria-hidden="true">
+            <div class="letter-frame">
+              <span class="letter-monogram" id="env-letter-monogram">R</span>
+              <span class="letter-name" id="env-letter-name">Renan</span>
+              <span class="letter-sub" id="env-letter-sub">30 · 01 · 2027</span>
+            </div>
+          </div>
+
+          <!-- Abas laterais e inferior -->
+          <div class="envelope-pocket" aria-hidden="true">
+            <div class="flap flap-left"></div>
+            <div class="flap flap-right"></div>
+            <div class="flap flap-bottom"></div>
+          </div>
+
+          <!-- Aba superior que abre em 3D -->
+          <div class="flap flap-top" aria-hidden="true">
+            <div class="flap-top-lining"></div>
+          </div>
+
+          <!-- Selo de cera clicável -->
+          <button
+            type="button"
+            id="open-envelope-btn"
+            class="wax-seal"
+            aria-label="Abrir convite de Renan"
+          >
+            <span class="wax-seal-ring" aria-hidden="true"></span>
+            <span class="wax-seal-monogram" id="env-seal-monogram" aria-hidden="true">R</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="envelope-to">
+        <span class="envelope-to-label">Para você, com carinho</span>
+        <span class="envelope-hint">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="m19 12-7 7-7-7"></path>
+          </svg>
+          Toque no selo para abrir
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTROLE DE MÚSICA FLUTUANTE (EXIBIDO APÓS ABRIR)
+       ========================================================= -->
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-toggle"
+    aria-label="Tocar música de fundo"
+    hidden
+  >
+    <svg class="music-icon music-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <svg class="music-icon music-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+    </svg>
+    <span class="music-label">Som</span>
+  </button>
+
+  <!-- =========================================================
+       TELA 2: PÁGINA DO CONVITE
+       ========================================================= -->
+  <main id="invitation-content" class="invitation" hidden>
+    <!-- Hero / Capa Editorial -->
+    <header class="hero">
+      <div class="hero-card">
+        <!-- Molduras botânicas nos cantos (SVG vetorial inline) -->
+        <svg class="corner-ornament corner-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M12 108C14 68 38 28 108 12" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+          <path d="M30 64C22 52 24 38 36 32C40 44 38 56 30 64Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.1"/>
+          <path d="M56 38C48 24 54 14 66 12C68 24 64 34 56 38Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.1"/>
+          <path d="M22 86C10 78 8 64 18 56C24 66 26 78 22 86Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.1"/>
+          <circle cx="88" cy="22" r="2.5" fill="currentColor" opacity="0.6"/>
+          <circle cx="24" cy="98" r="2.5" fill="currentColor" opacity="0.6"/>
+        </svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M12 108C14 68 38 28 108 12" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+          <path d="M30 64C22 52 24 38 36 32C40 44 38 56 30 64Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.1"/>
+          <path d="M56 38C48 24 54 14 66 12C68 24 64 34 56 38Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.1"/>
+          <path d="M22 86C10 78 8 64 18 56C24 66 26 78 22 86Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.1"/>
+          <circle cx="88" cy="22" r="2.5" fill="currentColor" opacity="0.6"/>
+          <circle cx="24" cy="98" r="2.5" fill="currentColor" opacity="0.6"/>
+        </svg>
+
+        <div class="monogram-crest" aria-hidden="true">
+          <svg viewBox="0 0 96 96" class="crest-ring">
+            <circle cx="48" cy="48" r="42" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle cx="48" cy="48" r="35" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <span class="crest-letter" id="hero-monogram">R</span>
+        </div>
+
+        <p class="eyebrow" id="hero-eyebrow">Você está convidado para celebrar</p>
+        <h1 class="honoree-name" id="hero-name">Renan</h1>
+        <p class="event-subtitle" id="hero-subtitle">Uma noite especial</p>
+
+        <div class="ornamental-divider" aria-hidden="true">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/>
+          </svg>
+          <span></span>
+        </div>
+
+        <div class="hero-date-band">
+          <span id="hero-weekday">Sábado</span>
+          <span class="dot" aria-hidden="true"></span>
+          <strong id="hero-date-main">30 de Janeiro</strong>
+          <span class="dot" aria-hidden="true"></span>
+          <span id="hero-year-time">2027 · 18h</span>
+        </div>
+
+        <a href="#acoes" class="hero-cta">
+          Ver opções e confirmar
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="m19 12-7 7-7-7"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Mensagem de Boas-vindas -->
+    <section class="section reveal" aria-labelledby="msg-title">
+      <div class="container">
+        <h2 id="msg-title" class="visually-hidden">Mensagem</h2>
+        <blockquote class="quote-card">
+          <p id="invite-message">
+            Há momentos que ficam ainda mais inesquecíveis quando compartilhados com quem faz parte da nossa história. Venha celebrar este dia especial com muita alegria, boas risadas e ótimas lembranças.
+          </p>
+          <footer class="quote-sign" id="invite-signature">— Com carinho, Renan</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Contagem Regressiva -->
+    <section class="section countdown-section reveal" aria-labelledby="countdown-title">
+      <div class="container">
+        <p class="section-eyebrow">Save the date</p>
+        <h2 id="countdown-title" class="section-title">Contagem regressiva</h2>
+
+        <div class="countdown-grid" role="timer" aria-live="off" aria-atomic="true">
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-days">00</span>
+            <span class="countdown-label">Dias</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-hours">00</span>
+            <span class="countdown-label">Horas</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-minutes">00</span>
+            <span class="countdown-label">Min</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-seconds">00</span>
+            <span class="countdown-label">Seg</span>
+          </div>
+        </div>
+        <p id="countdown-status" class="countdown-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- Detalhes do Evento -->
+    <section class="section reveal" aria-labelledby="details-title">
+      <div class="container">
+        <p class="section-eyebrow">Informações</p>
+        <h2 id="details-title" class="section-title">Quando &amp; Onde</h2>
+
+        <div class="details-grid">
+          <article class="detail-card">
+            <div class="detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Data &amp; Horário</h3>
+            <p class="detail-primary" id="detail-date">Sábado, 30 de Janeiro de 2027</p>
+            <p class="detail-secondary" id="detail-time">Recepção às 18h00</p>
+          </article>
+
+          <article class="detail-card">
+            <div class="detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Local</h3>
+            <p class="detail-primary" id="detail-venue">95 R. Djanira de Mora e Silva</p>
+            <p class="detail-secondary" id="detail-address">Campinas, São Paulo</p>
+          </article>
+
+        
+        </div>
+      </div>
+    </section>
+
+    <!-- Botões Interativos (Estilo Convite Viral) -->
+    <section id="acoes" class="section actions-section reveal" aria-labelledby="actions-title">
+      <div class="container">
+        <p class="section-eyebrow">Interativo</p>
+        <h2 id="actions-title" class="section-title">Toque para interagir</h2>
+
+        <div class="actions-grid">
+          <button type="button" class="action-btn action-btn-primary" id="btn-open-rsvp">
+            <span class="action-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </span>
+            <span class="action-text">
+              <strong>Confirmar Presença</strong>
+              <small id="rsvp-deadline">Confirme até 20/01/2027</small>
+            </span>
+          </button>
+
+          <button type="button" class="action-btn" id="btn-open-location">
+            <span class="action-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+            </span>
+            <span class="action-text">
+              <strong>Como Chegar</strong>
+              <small>Google Maps, Waze ou endereço</small>
+            </span>
+          </button>
+
+          <button type="button" class="action-btn" id="btn-open-gifts">
+            <span class="action-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+            </span>
+            <span class="action-text">
+              <strong>Presentes &amp; PIX</strong>
+              <small>Sugestões e chave copiável</small>
+            </span>
+          </button>
+
+          <button type="button" class="action-btn" id="btn-add-calendar">
+            <span class="action-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M12 14v4M10 16h4"></path>
+              </svg>
+            </span>
+            <span class="action-text">
+              <strong>Salvar na Agenda</strong>
+              <small>Baixar lembrete (.ics)</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Rodapé -->
+    <footer class="invite-footer reveal">
+      <div class="container">
+        <span class="footer-monogram" id="footer-monogram" aria-hidden="true">R</span>
+        <p class="footer-text">Sua presença é o maior presente.<br>Esperamos você para celebrar com <strong>Renan</strong>.</p>
+        <button type="button" class="replay-btn" id="btn-replay-envelope">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          Rever abertura do envelope
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: CONFIRMAÇÃO DE PRESENÇA (RSVP)
+       ========================================================= -->
+  <dialog id="rsvp-dialog" class="modal" closedby="any" aria-labelledby="rsvp-dialog-title">
+    <div class="modal-header">
+      <h1 id="rsvp-dialog-title" class="modal-title">Confirmar Presença</h1>
+      <button type="button" class="modal-close" data-close-dialog="rsvp-dialog" aria-label="Fechar janela">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <form id="rsvp-form" class="modal-body" method="dialog" novalidate>
+      <div class="field">
+        <label for="rsvp-name">Seu nome completo</label>
+        <input id="rsvp-name" name="guestName" type="text" placeholder="Ex: Maria Souza" autocomplete="name" required autofocus>
+      </div>
+
+      <fieldset class="field fieldset-radio">
+        <legend>Você poderá comparecer?</legend>
+        <div class="radio-row">
+          <label class="radio-pill">
+            <input type="radio" name="attendance" value="sim" checked>
+            <span>Sim, estarei lá!</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="attendance" value="nao">
+            <span>Não poderei ir</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="guests-field">
+        <label for="rsvp-guests">Número de pessoas (incluindo você)</label>
+        <select id="rsvp-guests" name="guests">
+          <option value="1">1 pessoa</option>
+          <option value="2">2 pessoas</option>
+          <option value="3">3 pessoas</option>
+          <option value="4">4 pessoas</option>
+          <option value="5">5 pessoas</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rsvp-note">Recado opcional</label>
+        <textarea id="rsvp-note" name="note" rows="2" placeholder="Alguma restrição alimentar ou recado especial?"></textarea>
+      </div>
+
+      <p id="rsvp-error" class="form-feedback form-feedback-error" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button type="submit" value="confirm" class="btn-modal-primary" id="rsvp-submit-btn">
+          Enviar confirmação pelo WhatsApp
+        </button>
+        <button type="button" class="btn-modal-secondary" data-close-dialog="rsvp-dialog">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- =========================================================
+       MODAL 2: LOCALIZAÇÃO
+       ========================================================= -->
+  <dialog id="location-dialog" class="modal" closedby="any" aria-labelledby="location-dialog-title">
+    <div class="modal-header">
+      <h1 id="location-dialog-title" class="modal-title">Como Chegar</h1>
+      <button type="button" class="modal-close" data-close-dialog="location-dialog" aria-label="Fechar janela">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="info-box">
+        <strong id="loc-modal-venue">95 R. Djanira de Mora e Silva</strong>
+        <p id="loc-modal-address">Campinas, São Paulo</p>
+      </div>
+
+      <div class="link-stack">
+        <a id="link-google-maps" href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-primary" autofocus>
+          Abrir no Google Maps
+        </a>
+        <a id="link-waze" href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-secondary">
+          Abrir no Waze
+        </a>
+        <button type="button" id="btn-copy-address" class="btn-modal-secondary">
+          Copiar endereço
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       MODAL 3: PRESENTES & PIX
+       ========================================================= -->
+  <dialog id="gifts-dialog" class="modal" closedby="any" aria-labelledby="gifts-dialog-title">
+    <div class="modal-header">
+      <h1 id="gifts-dialog-title" class="modal-title">Presentes &amp; PIX</h1>
+      <button type="button" class="modal-close" data-close-dialog="gifts-dialog" aria-label="Fechar janela">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-intro">
+        Sua presença é o mais importante! Se quiser mimar o Renan com um presente, aqui estão algumas sugestões:
+      </p>
+
+      <ul class="gift-list" id="gift-list">
+        <!-- Preenchido via script.js a partir de CONFIG.gifts -->
+      </ul>
+
+      <div class="pix-box">
+        <span class="pix-label">Chave PIX</span>
+        <code class="pix-key" id="pix-key-text">368.703.928-54</code>
+        <button type="button" id="btn-copy-pix" class="btn-modal-primary" autofocus>
+          Copiar chave PIX
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast de feedback acessível -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Copiado com sucesso!</span>
+  </div>
+</body>
+</html>
